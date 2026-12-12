@@ -85,6 +85,7 @@ Use a separate output directory for each run.
 ```bash
 python verify.py
 python verify_conditions.py
+python verify_temporal.py --device cuda
 ```
 
 This release provides software examples on SHD and CIFAR-10. It does not by

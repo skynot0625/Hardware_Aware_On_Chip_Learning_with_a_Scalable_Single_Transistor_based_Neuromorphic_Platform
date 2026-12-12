@@ -5,8 +5,8 @@
 Model classes are extracted as source text from `src/SOLO/model.py`,
 `model_current.py`, `model_current_eLIFE.py`, and the supplied `model_analog.py`.
 The final definition of duplicate class names is used, matching Python import
-semantics. Surviving layer names, equations, and explicit forward order remain
-unchanged. Original filenames and SHA-256 hashes are in `SOURCE_PROVENANCE.json`.
+semantics. Surviving layer names and equations remain unchanged. The SUN-58 temporal
+coverage correction below deliberately changes which SHD frames are processed. Original filenames and SHA-256 hashes are in `SOURCE_PROVENANCE.json`.
 
 ```bash
 python export_originals.py --solo-dir /path/to/ml/src/SOLO --analog-model /path/to/model_analog.py
@@ -68,8 +68,13 @@ by `eLIF.forward` have been removed.
 
 ## Retained source conventions
 
-- The SHD loop uses `range(init_step, last_step - 1)` and skips the penultimate
-  frame. This source behavior is documented rather than silently repaired.
+- SUN-58 corrects the SHD loop to `range(init_step, last_step)`, followed by
+  the existing final-step block. Every selected frame is now processed once and
+  the existing `new_num_steps` denominator equals that count. The random final
+  step, minimum length, residual and feedback paths are unchanged.
+  Historical commit `33f0f2e325dfbbfc039c45541704e4f6e66987bb` preserves the
+  earlier skipped-penultimate-frame behavior; its accuracy is not asserted to
+  match the corrected model. `export_originals.py` also applies this correction.
 - Aliased initial main-neuron membrane/spike tensors both start at 0.5.
 - SHD main-neuron decay logits initialize to zero in the original helpers;
   the fixed eLIFE clone coefficients are separate and are not sigmoid logits.

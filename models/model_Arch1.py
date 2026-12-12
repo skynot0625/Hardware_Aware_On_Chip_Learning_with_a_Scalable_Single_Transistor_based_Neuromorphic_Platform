@@ -140,7 +140,7 @@ class Arch1_cSG(nn.Module):
 
             new_num_steps = last_step - init_step + 1
 
-        for step in range(init_step, last_step - 1):
+        for step in range(init_step, last_step):
             with torch.no_grad():
 
                 U, S = self.LIF(U, S, self.fc(x[step]))
@@ -370,7 +370,7 @@ class Arch1_cSG_eLIFE(nn.Module):
 
             new_num_steps = last_step - init_step + 1
 
-        for step in range(init_step, last_step - 1):
+        for step in range(init_step, last_step):
             with torch.no_grad():
 
                 eP = self.eP(eP.detach(), x[step])
@@ -566,7 +566,7 @@ class Arch1_SG(nn.Module):
 
             new_num_steps = last_step - init_step + 1
 
-        for step in range(init_step, last_step - 1):
+        for step in range(init_step, last_step):
             with torch.no_grad():
 
                 U, S = self.LIF(U, S, self.fc(x[step]))
@@ -812,7 +812,7 @@ class Arch1_SG_eLIFE(nn.Module):
 
             new_num_steps = last_step - init_step + 1
 
-        for step in range(init_step, last_step - 1):
+        for step in range(init_step, last_step):
             with torch.no_grad():
 
                 eP = self.eP(eP.detach(), x[step])
