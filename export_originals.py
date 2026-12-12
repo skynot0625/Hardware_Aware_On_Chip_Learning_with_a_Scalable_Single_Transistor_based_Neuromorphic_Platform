@@ -112,6 +112,8 @@ def main() -> None:
                 source = source.replace('        rpu_config = None,\n', '')
                 public_class = f'Arch{architecture}_' + ('SG' if sg else 'cSG') + ('_eLIFE' if elife else '')
                 source = clean_shd(source, elife, architecture == 2).replace(f'class {name}(', f'class {public_class}(')
+                # SUN-58: cover every selected frame before the final gradient step.
+                source = source.replace('range(init_step, last_step - 1)', 'range(init_step, last_step)')
                 body += public_names(source) + '\n\n'
         data_header = (f'# Architecture {architecture}: recurrent/residual network '
                        + ('without feedback.\n' if architecture == 1 else 'with four output-feedback projections.\n')
